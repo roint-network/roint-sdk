@@ -118,7 +118,10 @@ export class RointNetworkClient {
   private readonly baseUrl: string;
 
   constructor(baseUrl: string, private readonly fetchImpl: typeof fetch = globalThis.fetch.bind(globalThis)) {
-    this.baseUrl = baseUrl.replace(/\/+$/, "");
+    // Trailing slashes trimmed without a regex (linear time on any input).
+    let end = baseUrl.length;
+    while (end > 0 && baseUrl[end - 1] === "/") end--;
+    this.baseUrl = baseUrl.slice(0, end);
   }
 
   private async get<T>(path: string): Promise<T> {
