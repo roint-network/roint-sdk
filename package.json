@@ -1,13 +1,13 @@
 {
   "name": "@roint/sdk",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "type": "module",
   "description": "ROInt.network SDK: network API client, node signature verification, and Peaq contract helpers (node registry, tROINT claims)",
   "license": "Apache-2.0",
   "homepage": "https://roint.network/developers/sdk-typescript",
   "bugs": "https://github.com/roint-network/roint-sdk/issues",
   "keywords": ["roint", "machine olfaction", "electronic nose", "open data", "peaq", "depin", "merkle"],
-  "engines": { "node": ">=18" },
+  "engines": { "node": ">=20" },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/roint-network/roint-sdk.git"

@@ -1,5 +1,8 @@
 # @roint/sdk
 
+[![npm](https://img.shields.io/npm/v/@roint/sdk)](https://www.npmjs.com/package/@roint/sdk)
+[![licence](https://img.shields.io/npm/l/@roint/sdk)](LICENSE)
+
 TypeScript SDK for [ROInt.network](https://github.com/roint-network), the open network of
 community-built electronic noses on Peaq.
 
@@ -9,12 +12,20 @@ community-built electronic noses on Peaq.
 
 Works in browsers, Node 20+, Deno, and Bun.
 
+## Install
+
+```bash
+npm install @roint/sdk
+```
+
+Package: [npmjs.com/package/@roint/sdk](https://www.npmjs.com/package/@roint/sdk) · Python: [`pip install roint`](https://pypi.org/project/roint/) ([roint-sdk-python](https://github.com/roint-network/roint-sdk-python))
+
 ## Network API
 
 ```ts
 import { RointNetworkClient, REWARD_UNITS_PER_TOKEN } from "@roint/sdk";
 
-const roint = new RointNetworkClient("https://roint.network");
+const roint = new RointNetworkClient(); // https://roint.network; pass a URL for another server
 
 const stats = await roint.stats();
 console.log(`${stats.online}/${stats.nodes} nodes online in ${stats.countries.length} countries`);
