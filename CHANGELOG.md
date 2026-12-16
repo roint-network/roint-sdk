@@ -7,6 +7,14 @@ Each release is an annotated tag `vX.Y.Z` with a GitHub Release built from its s
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-16
+
+### Changed
+
+- `new RointNetworkClient()` connects to `https://roint.network` by default (exported as `DEFAULT_BASE_URL`); pass a URL for another server, as before.
+- Published on npm: [`@roint/sdk`](https://www.npmjs.com/package/@roint/sdk), released from GitHub with trusted publishing and provenance.
+- `engines` states Node 20 or later, as the README already did.
+
 ## [0.3.0] - first public release
 
 ### Added

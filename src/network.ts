@@ -113,11 +113,14 @@ export class RointApiError extends Error {
   }
 }
 
-/** Read-only client for a ROInt.network deployment, e.g. new RointNetworkClient("https://roint.network"). */
+/** The public ROInt network, used when no server URL is given. */
+export const DEFAULT_BASE_URL = "https://roint.network";
+
+/** Read-only client for a ROInt.network deployment: new RointNetworkClient() for roint.network, or pass another server's URL. */
 export class RointNetworkClient {
   private readonly baseUrl: string;
 
-  constructor(baseUrl: string, private readonly fetchImpl: typeof fetch = globalThis.fetch.bind(globalThis)) {
+  constructor(baseUrl: string = DEFAULT_BASE_URL, private readonly fetchImpl: typeof fetch = globalThis.fetch.bind(globalThis)) {
     // Trailing slashes trimmed without a regex (linear time on any input).
     let end = baseUrl.length;
     while (end > 0 && baseUrl[end - 1] === "/") end--;

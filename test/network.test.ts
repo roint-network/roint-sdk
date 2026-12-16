@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { createHash, generateKeyPairSync, sign } from "node:crypto";
 import test from "node:test";
-import { nodeIdFromPublicKey, RointApiError, RointNetworkClient, verifyNodeSignature } from "../src/index.js";
+import { DEFAULT_BASE_URL, nodeIdFromPublicKey, RointApiError, RointNetworkClient, verifyNodeSignature } from "../src/index.js";
 
 function device() {
   const { privateKey, publicKey } = generateKeyPairSync("ec", { namedCurve: "P-256" });
@@ -36,4 +36,18 @@ test("client builds URLs and surfaces API errors", async () => {
   assert.equal((await client.leaderboard())[0]?.rank, 1);
   await assert.rejects(() => client.node("abc"), (error: unknown) => error instanceof RointApiError && error.status === 404);
   assert.deepEqual(calls, ["https://example.org/api/leaderboard", "https://example.org/api/nodes/abc"]);
+});
+
+test("the client talks to roint.network unless given another server", async () => {
+  const urls: string[] = [];
+  const fakeFetch = (async (url: string) => {
+    urls.push(url);
+    return new Response("{}", { status: 200 });
+  }) as unknown as typeof fetch;
+  await new RointNetworkClient(undefined, fakeFetch).stats();
+  await new RointNetworkClient("http://localhost:3000///", fakeFetch).stats();
+  assert.equal(DEFAULT_BASE_URL, "https://roint.network");
+  assert.ok(urls[0]!.startsWith("https://roint.network/"), urls[0]);
+  assert.ok(urls[1]!.startsWith("http://localhost:3000/"), urls[1]);
+  assert.ok(!urls[1]!.startsWith("http://localhost:3000//"), urls[1]);
 });
