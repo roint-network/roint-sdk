@@ -1,0 +1,20 @@
+# How to cite this repository. GitHub shows it as "Cite this repository".
+cff-version: 1.2.0
+message: If you use this work, please cite it as below.
+title: "ROInt TypeScript SDK"
+type: software
+authors:
+  - name: "ROInt.network contributors"
+    website: "https://roint.network"
+abstract: "TypeScript SDK for ROInt.network: Open API client, node signature and Merkle proof verification, and reward claims on Peaq."
+repository-code: "https://github.com/roint-network/roint-sdk"
+url: "https://roint.network"
+license: Apache-2.0
+keywords:
+  - "machine olfaction"
+  - "electronic nose"
+  - "SDK"
+  - "TypeScript"
+  - "Peaq"
+version: "0.3.0"
+date-released: 2026-12-15
