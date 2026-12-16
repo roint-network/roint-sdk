@@ -1,0 +1,37 @@
+# Publishes @roint/sdk to npm when a GitHub release is published (or by hand from the Actions tab).
+# Uses npm trusted publishing (OIDC): no npm token is stored in this repository. On npmjs.com,
+# @roint/sdk → Settings → Trusted publishing: GitHub Actions, roint-network/roint-sdk,
+# workflow publish.yml, environment npm. Every version also gets a provenance statement.
+
+name: publish
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  npm:
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - run: npm run build
+      - name: The release tag matches package.json
+        if: github.event_name == 'release'
+        run: test "v$(node -p "require('./package.json').version")" = "${{ github.event.release.tag_name }}"
+      - run: npm publish --provenance --access public
